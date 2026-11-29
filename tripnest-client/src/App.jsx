@@ -15,12 +15,13 @@ function App() {
 const[isLogin,setIslogin] = useState(false);
 const[loginId,setLoginId] = useState("");
     const [token,setToken] = useState("");
+    const [wishlist,setWishlist] = useState([]);
   return (
     <BrowserRouter>
     <Navbar isLogin={isLogin} setIslogin={setIslogin}/>
     <Routes>
       <Route path="/" element={<Home/>}/>
-      <Route path="/tours" element={<Tours/>} />
+      <Route path="/tours" element={<Tours wishlist={wishlist} setWishlist={setWishlist} loginId={loginId}/>} />
       <Route path="/tours/:id" element={<TourDetails loginId={loginId}/>} />  
       <Route path="/login" element={<Login isLogin={isLogin} setLoginId={setLoginId} setIslogin={setIslogin} token={token} setToken={setToken}/>} />  
       <Route path="/signup" element={<Signup/>} /> 

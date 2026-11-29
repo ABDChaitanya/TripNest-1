@@ -44,10 +44,19 @@ app.use(cors({
 }));
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 100,
+  limit: 5,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
-  ipv6Subnet: 56
+  ipv6Subnet: 56,
+    handler: (req, res) => {
+    console.log('🚨 RATE LIMIT EXCEEDED:', req.ip);
+
+    res.status(429).json({
+      status: 'fail',
+      message: 'Too many requests. Please try again later.'
+    });
+  }
+
 })
 app.use(limiter);
 app.set("query parser", "extended");

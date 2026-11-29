@@ -1,6 +1,15 @@
 import { Link } from "react-router-dom";
 
-function Tourcard({ id, image, rating, title, location, duration, people, difficulty, price }) {
+function Tourcard({ id, image, rating, title, location, duration, people, difficulty, price,loginId, wishlist, setWishlist }) {
+    const handleWishlistClick = () => {
+        setWishlist((prevWishlist) => {
+            if (prevWishlist.includes(id)) {
+                return prevWishlist.filter((tourId) => tourId !== id);
+            } else {
+                return [...prevWishlist, id];
+            }
+        });
+    }
     return (
         <article className="tourCard">
             <div className="tour-card-image-wrap">
@@ -14,6 +23,9 @@ function Tourcard({ id, image, rating, title, location, duration, people, diffic
                     {duration && <span className="duration"><span aria-hidden="true">◷</span> {duration}</span>}
                     {people && <span className="people"><span aria-hidden="true">♧</span> {people}</span>}
                     {difficulty && <span className="difficulty">{difficulty}</span>}
+                    <button className="wishlist-button" aria-label={`Add ${title || "tour"} to wishlist`} onClick={handleWishlistClick}>
+                        ♡
+                    </button>
                 </div>
                 <div className="tour-card-bottom">
                     <p className="price"><span>From</span> ₹{Number(price || 0).toLocaleString("en-IN")}</p>

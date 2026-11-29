@@ -1665,3 +1665,28 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+.wishlist-button{
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 60px;
+  min-height: 30px;
+  /* padding: 10px 18px; */
+  padding:5px 0px;
+  margin-left:auto;
+  margin-right:10px;
+  box-sizing: border-box;
+  white-space: nowrap;
+
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+
+  border-radius: 10px;
+  font-weight: 600;
+  font-size:xx-large;
+  
+  transition: background 0.2s ease;
+}

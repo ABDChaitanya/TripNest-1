@@ -36,12 +36,11 @@ export default function Login({isLogin,setLoginId,setIslogin,setToken,token}) {
             })
             if (result.data.status === "success") {
                 setToken(result.data.token);
-                alert("Logged in successfull");
+                // alert("Logged in successfull");
                 setLoginId(result.data.id);
                 setIslogin(true);
                 navigate("/");
             }
-
         } catch (err) {
             console.log(err.status);
             if(err.status==400){

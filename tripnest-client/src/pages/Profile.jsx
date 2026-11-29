@@ -5,12 +5,13 @@ import Bookingcard from "../components/Bookingcard";
 import Reviewcard from "../components/Reviewcard";
 import Profilephoto from "../components/Profilephoto";
 
-export default function Profile({ loginId, isLogin, token, setToken }) {
+export default function Profile({ loginId, isLogin, token, setToken,wishlist }) {
     const [tourNos, setTourNos] = useState(0);
     const [reviews, setReviews] = useState(0);
     const [moneySpent, setMoneySpent] = useState(0);
     const [onbookings, setOnbookings] = useState(false);
     const [onreviews, setOnreviews] = useState(false);
+    const [onwishlist, setOnwishlist] = useState(false);
     const [bookings, setBookings] = useState([]);
     const [allReviews, setAllReviews] = useState([]);
     const [user, setUser] = useState(null);
@@ -53,19 +54,20 @@ export default function Profile({ loginId, isLogin, token, setToken }) {
         return () => { isCurrent = false; };
     }, [loginId, isLogin]);
 
-    const handleProfile = () => { setOnbookings(false); setOnreviews(false); };
-    const handleBooking = () => { setOnbookings(true); setOnreviews(false); };
-    const handleReviews = () => { setOnreviews(true); setOnbookings(false); };
-
+    const handleProfile = () => { setOnbookings(false); setOnreviews(false); setOnwishlist(false);};
+    const handleBooking = () => { setOnbookings(true); setOnreviews(false); setOnwishlist(false); };
+    const handleReviews = () => { setOnreviews(true); setOnbookings(false); setOnwishlist(false); };
+    const handleWishlist = () => { setOnwishlist(true); setOnbookings(false); setOnreviews(false); };
     return (
         <main className="mainprofile">
             <nav className="left-side-profile" aria-label="Profile sections">
-                <div className="myProfile"><button aria-pressed={!onbookings && !onreviews} onClick={handleProfile}>My profile</button></div>
+                <div className="myProfile"><button aria-pressed={!onbookings && !onreviews && !onwishlist} onClick={handleProfile}>My profile</button></div>
                 <div className="myBookings"><button aria-pressed={onbookings} onClick={handleBooking}>My bookings</button></div>
                 <div className="myReviews"><button aria-pressed={onreviews} onClick={handleReviews}>My reviews</button></div>
+                <div className="wishlist"><button aria-pressed={onwishlist} onClick={handleWishlist}>My wishlist</button></div>
             </nav>
             <section className="right-side-profile" aria-live="polite">
-                {!onbookings && !onreviews && <>
+                {!onbookings && !onreviews && !onwishlist && (
                     <div className="profile-overview">
                         <div className="profilepic"><Profilephoto user={user || {}} token={token} setToken={setToken} /></div>
                         <div className="profile-summary-heading">
@@ -90,7 +92,7 @@ export default function Profile({ loginId, isLogin, token, setToken }) {
                             </div>
                         </div>}
                     </div>
-                </>}
+                )}
                 {onbookings && <div className="profilebookings">
                     {loading && <p className="profile-state">Loading your bookings…</p>}
                     {!loading && bookings.length === 0 && <div className="profile-state"><h2>No bookings yet</h2><p>Your booked tours will show up here.</p></div>}
@@ -100,6 +102,18 @@ export default function Profile({ loginId, isLogin, token, setToken }) {
                     {loading && <p className="profile-state">Loading your reviews…</p>}
                     {!loading && allReviews.length === 0 && <div className="profile-state"><h2>No reviews yet</h2><p>Reviews you leave for your tours will show up here.</p></div>}
                     {allReviews.map((data) => <Reviewcard key={data._id} reviewWritten={data.review} rating={data.rating} tourName={data.tour?.name || "Past experience"} reviewDate={data.createdAt} />)}
+                </div>}
+                {onwishlist && <div className="profileWishlist">
+                    {loading && <p className="profile-state">Loading your wishlist…</p>}
+                    {!loading && user?.wishlist?.length === 0 && <div className="profile-state">
+                        <h2>No wishlist items yet</h2>
+                        <p>Wishlist items you add will show up here.</p>
+                    </div>}
+                    {user?.wishlist?.map((tourId) => {
+                        const tour = wishlist.find((t) => t._id === tourId);
+                        if (!tour) return null;
+                        return <Bookingcard key={tour._id} tourName={tour.name} tourStatus="Wishlist" guests={0} tourDate="" tourPrice={tour.price} />;
+                    })}
                 </div>}
             </section>
         </main>

@@ -7,8 +7,18 @@ export default function Profilephoto({ user, token }) {
     const [uploading, setUploading] = useState(false);
 
     useEffect(() => {
-        setPhoto(user.profilePhoto || "");
-    }, [user.profilePhoto]);
+        async function fetchUserPhoto() {
+            try {
+                console.log(user);
+                const response = await api.get(`/users/getUser/${user._id}`);
+                setPhoto(response.data.data.profilePhoto || "");
+            } catch (error) {
+                console.error("Error fetching user photo:", error);
+            }
+        }
+        fetchUserPhoto();
+    }
+      , [user.profilePhoto]);
 
     const handlePhotoChange = async (e) => {
         const file = e.target.files?.[0];

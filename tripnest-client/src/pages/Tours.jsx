@@ -5,21 +5,21 @@ import tourImage from './../assets/new-tour-3.png';
 import Tourcard from "../components/Tourcard";
 import "./tours.css";
 
-function Tours() {
+
+function Tours({wishlist, setWishlist, loginId}) {
     const [search, setSearch] = useState("");
     const [tours, setTours] = useState([]);
     const [sort, setSort] = useState("-ratingsAverage");
     const [price, setPrice] = useState([100, 10000]);
     const [rating, setRating] = useState([1]);
+    
     useEffect(() => {
         const timer = setTimeout(() => {
             async function getTours() {
                 try {
-                    console.log('hi1');
                     const trips = await api.get(`/tours/getTours?search=${search}&sort=${sort}&price[gte]=${price[0]}&price[lte]=${price[1]}&ratingsAverage[gte]=${rating}`);
                     console.log(trips.data);
                     setTours(trips.data.data.tours);
-
                 } catch (err) {
                     console.log(err);
                 }
@@ -53,6 +53,9 @@ function Tours() {
                         people="12 people"
                         difficulty={tour.difficulty}
                         price={tour.price}
+                        wishlist={wishlist}
+                        setWishlist={setWishlist}
+                        loginId={loginId}
                     />
                 ))}</div> : <div className="tours-empty-state"><span aria-hidden="true">⌕</span><h2>No tours found</h2><p>Try another search or adjust your filters to see more experiences.</p></div>}
             </div>
