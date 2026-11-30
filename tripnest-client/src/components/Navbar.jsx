@@ -1,7 +1,7 @@
 import TRIPNEST from './../assets/TRIPNEST.png'
 import { Link } from 'react-router-dom'
 import './../App.css'
-function Navbar({ isLogin, setIslogin }) {
+function Navbar({ isLogin, onLogout }) {
     return (
             <nav className="navbar">
 
@@ -24,7 +24,7 @@ function Navbar({ isLogin, setIslogin }) {
                     {isLogin && (
                         <>
                         <li><Link to="/profile">Profile</Link></li>
-                        <li><Link to="/" onClick={() => setIslogin(false)} >Logout</Link></li>
+                        <li><Link to="/" onClick={onLogout}>Logout</Link></li>
                     </>)}
                 </ul>
             </nav >

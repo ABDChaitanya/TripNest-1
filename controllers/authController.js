@@ -40,7 +40,7 @@ exports.signup = catchAsync(async (req, res, next) => {
         name:z.string(),
         email:z.email(),
         password:z.string().min(8),
-        role:z.enum(['user', 'admin', 'lead-guide','guide'])
+        role:z.enum(['user', 'admin', 'lead-guide','guide']).optional().default('user')
     }) 
     let data;
     try{
@@ -59,7 +59,6 @@ exports.signup = catchAsync(async (req, res, next) => {
         password: data.password,
         role: data.role
     })
-    await user.save();
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
         expiresIn: process.env.JWT_EXPIRES_IN
@@ -78,7 +77,7 @@ exports.login = catchAsync(async (req, res, next) => {
     if (!user) {
         return next(new AppError('User not found', 400));
     }
-    if (!user.correctPassword(req.body.password)) {
+    if (!(await user.correctPassword(req.body.password))) {
         return next(new AppError('Your password was incorrect', 400));
     }
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {

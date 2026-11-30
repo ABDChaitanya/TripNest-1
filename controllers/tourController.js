@@ -24,7 +24,7 @@ exports.getAllTours = async (req, res, next) => {
 
                 const cachedTours = await redis.get(cacheKey);
 
-                console.log('Redis GET result:', cachedTours.length);
+                console.log('Redis GET result:', cachedTours?.length ?? 0);
                 console.log('Redis GET status:', redis.status);
 
                 if (cachedTours) {

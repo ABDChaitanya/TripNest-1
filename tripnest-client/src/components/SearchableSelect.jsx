@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import './searchableselect.css';
 
-export default function SearchableSelect({ options = [] }) {
+export default function SearchableSelect({ options = [] ,onSelect}) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedOption, setSelectedOption] = useState(null);
@@ -49,6 +49,7 @@ export default function SearchableSelect({ options = [] }) {
     setSelectedOption(option);
     setSearchTerm(option);
     setIsOpen(false);
+    onSelect?.(option);
   };
 
   // Keyboard navigation controller

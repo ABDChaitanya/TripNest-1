@@ -20,14 +20,18 @@ function Signup() {
     }
     const handleSubmit =async (e)=>{
         e.preventDefault();
+        if (formData.password !== formData.confirmPassword) {
+            window.alert('Passwords do not match');
+            return;
+        }
         console.log("Submitted Form:",formData);
         try{
-            const res = await api.post('/users/',
+            const res = await api.post('/users/signup',
                 {
                     name:formData.name,
                     email:formData.email,
                     password:formData.password,
-                    confirmPassword:formData.confirmPassword
+                    role: 'user'
                 }
             )
             console.log("Account created",res);

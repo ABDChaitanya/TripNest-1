@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BrowserRouter,Route,Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Home from './pages/Home'
@@ -12,13 +12,29 @@ import Bookingsuccess from './components/Bookingsuccess'
 import './App.css'
 import './site-ui.css'
 function App() {
-const[isLogin,setIslogin] = useState(false);
-const[loginId,setLoginId] = useState("");
-    const [token,setToken] = useState("");
+const [token, setToken] = useState(() => sessionStorage.getItem('token') || '');
+const [loginId, setLoginId] = useState(() => sessionStorage.getItem('loginId') || '');
+const [isLogin, setIslogin] = useState(() => Boolean(sessionStorage.getItem('token')));
     const [wishlist,setWishlist] = useState([]);
+
+  useEffect(() => {
+    if (token && loginId) {
+      sessionStorage.setItem('token', token);
+      sessionStorage.setItem('loginId', loginId);
+    } else {
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('loginId');
+    }
+  }, [token, loginId]);
+
+  const logout = () => {
+    setIslogin(false);
+    setLoginId('');
+    setToken('');
+  };
   return (
     <BrowserRouter>
-    <Navbar isLogin={isLogin} setIslogin={setIslogin}/>
+    <Navbar isLogin={isLogin} onLogout={logout}/>
     <Routes>
       <Route path="/" element={<Home/>}/>
       <Route path="/tours" element={<Tours wishlist={wishlist} setWishlist={setWishlist} loginId={loginId}/>} />

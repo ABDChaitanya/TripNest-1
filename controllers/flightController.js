@@ -2,6 +2,7 @@ const axios = require('axios');
 exports.searchFlight = async (req, res) => {
     try {
         const { origin, destination, departureDate, passengers } = req.body;
+        console.log(req.body);
         const response = await axios.post(
             'https://api.duffel.com/air/offer_requests',
             {

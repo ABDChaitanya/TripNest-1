@@ -11,7 +11,7 @@ function Tours({wishlist, setWishlist, loginId}) {
     const [tours, setTours] = useState([]);
     const [sort, setSort] = useState("-ratingsAverage");
     const [price, setPrice] = useState([100, 10000]);
-    const [rating, setRating] = useState([1]);
+    const [rating, setRating] = useState(1);
     
     useEffect(() => {
         const timer = setTimeout(() => {

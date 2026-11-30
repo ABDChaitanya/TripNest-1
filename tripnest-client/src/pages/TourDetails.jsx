@@ -50,12 +50,11 @@ function TourDetails({ loginId }) {
     const { name, value } = e.target;
     setBookingData((prev) => ({ ...prev, [name]: value, tour: id, user: `${loginId}`}));
   };
-  const handleReviewData1 = async (e) => {
-    e.preventDefault;
+  const handleReviewData1 = async (reviewData) => {
     try {
-      const res = await api.post("/reviews/", {
-        review: e.comment,
-        rating: e.rating,
+      await api.post("/reviews/", {
+        review: reviewData.comment,
+        rating: reviewData.rating,
         tour: id,
         user: `${loginId}`
       });
@@ -93,7 +92,7 @@ function TourDetails({ loginId }) {
           <div className="hero-gradient-overlay" />
           <div className="hero-banner-content">
             {tour.category && <span className="tour-category-badge">{tour.category}</span>}
-            <h1 className="tour-main-title">{tour.title}</h1>
+            <h1 className="tour-main-title">{tour.name}</h1>
             <p className="tour-meta-info">
               {/* 📍 {tour.startLocation || tour.location || "Featured Destination"} &bull;  */}
               🗓️ {tour.duration ? `${tour.duration} Days` : "Flexible Duration"} &bull;

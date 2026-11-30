@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+
 function Searchbar({ search, setSearch }) {
     const handleSubmit = (e) => {
         e.preventDefault();

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./recomendations.css";
 import SearchableSelect from "./SearchableSelect";
-import axios from "axios";
+import api from "./../services/api";
 export default function Recomendations() {
     const [isFlight, setIsFlight] = useState(false);
     const [cabinClass, setCabinClass] = useState('Economy');
@@ -50,8 +50,8 @@ export default function Recomendations() {
 
     const handleSubmit = async () => {
         try {
-            const response = await axios.post(
-                'http://localhost:3002/api/v1/flights/search',
+            const response = await api.post(
+                '/flights/search',
                 {
                     origin: { fromDest },
                     destination: { toDest },
@@ -80,7 +80,7 @@ export default function Recomendations() {
                     {/* Flex container holding the left and right columns */}
                     <div className="totalflight">
 
-                        <div className="flightleft">
+                       <div className="flightleft">
                             <div className="form-group">
                                 <label htmlFor="from">Enter the From Destination:</label>
                                 {/* 
@@ -90,7 +90,7 @@ export default function Recomendations() {
                                     value={fromDest}
                                     onChange={(e) => setFromDest(e.target.value)}
                                 /> */}
-                                <SearchableSelect options={indianAirports} />
+                                <SearchableSelect options={indianAirports} onSelect={(airport)=>setFromDest(airport.match(/\(([A-Z]{3})\)$/)?.[1])} />
                             </div>
                             <div className="form-group">
                                 <label htmlFor="to">Enter the To Destination:</label>
@@ -100,7 +100,7 @@ export default function Recomendations() {
                                     value={toDest}
                                     onChange={(e) => setToDest(e.target.value)}
                                 /> */}
-                                <SearchableSelect options={indianAirports} />
+                                <SearchableSelect options={indianAirports} onSelect={(airport)=>setToDest(airport.match(/\(([A-Z]{3})\)$/)?.[1])}/>
                             </div>
                             <div>
                                 <label htmlFor="depart-date">Depart Date:</label>

@@ -42,8 +42,7 @@ export default function Login({isLogin,setLoginId,setIslogin,setToken,token}) {
                 navigate("/");
             }
         } catch (err) {
-            console.log(err.status);
-            if(err.status==400){
+            if(err.response?.status === 400 || err.response?.status === 401){
                 setIsValid(false);
             }
             console.log("Login failed", err.response?.data);

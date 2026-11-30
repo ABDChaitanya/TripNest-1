@@ -43,23 +43,44 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   credentials: true
 }));
-const limiter = rateLimit({
+// const limiter = rateLimit({
+//   windowMs: 15 * 60 * 1000,
+//   limit: 100,
+//   standardHeaders: 'draft-8',
+//   legacyHeaders: false,
+//   ipv6Subnet: 56,
+//     handler: (req, res) => {
+//     console.log('🚨 RATE LIMIT EXCEEDED:', req.ip);
+
+//     res.status(429).json({
+//       status: 'fail',
+//       message: 'Too many requests. Please try again later.'
+//     });
+//   }
+
+// })
+// app.use(limiter);
+// General API limiter
+const generalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 5,
+  limit: 300,
   standardHeaders: 'draft-8',
-  legacyHeaders: false,
-  ipv6Subnet: 56,
-    handler: (req, res) => {
-    console.log('🚨 RATE LIMIT EXCEEDED:', req.ip);
+  legacyHeaders: false
+});
+// Authentication limiter
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false
+});
+// General API protection
+app.use('/api', generalLimiter);
 
-    res.status(429).json({
-      status: 'fail',
-      message: 'Too many requests. Please try again later.'
-    });
-  }
+// Stricter authentication protection
+app.use('/api/v1/users/login', authLimiter);
+app.use('/api/v1/users/signup', authLimiter);
 
-})
-app.use(limiter);
 app.set("query parser", "extended");
 app.use('/api/v1/flights', flightRouter);
 app.use('/api/v1/profile', profileRouter);
