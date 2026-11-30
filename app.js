@@ -12,6 +12,7 @@ const userRouter = require('./routes/userRouter');
 const reviewRouter = require('./routes/reviewRouter');
 const bookingRouter = require('./routes/bookingRouter');
 const flightRouter = require('./routes/flightRouter');
+const aiRouter = require('./routes/airouter');
 const multer = require('multer');
 const bookingController = require('./controllers/bookingController');
 const cors = require("cors");
@@ -66,6 +67,7 @@ app.use('/api/v1/tours', tourRouter);
 app.use('/api/v1/users', userRouter);
 app.use('/api/v1/reviews', reviewRouter);
 app.use('/api/v1/bookings', bookingRouter);
+app.use('/api/v1/ai', aiRouter);
 const DB = process.env.DATABASE.replace(
   '<PASSWORD>',
   process.env.DB_PASSWORD
