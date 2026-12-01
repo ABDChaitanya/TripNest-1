@@ -9,7 +9,7 @@ export default function Profilephoto({ user, token }) {
     useEffect(() => {
         async function fetchUserPhoto() {
             try {
-                console.log(user);
+                console.log("hi",user);
                 const response = await api.get(`/users/getUser/${user._id}`);
                 setPhoto(response.data.data.profilePhoto || "");
             } catch (error) {
