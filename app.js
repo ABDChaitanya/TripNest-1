@@ -27,7 +27,7 @@ app.post(
   bookingController.stripeWebhook
 );
 
-app.use(express.json({ limit: '500kb' }));
+app.use(express.json({ limit: '5mb' }));
 const accessOrigins = [
   ...(process.env.FRONTEND_URLS || process.env.FRONTEND_URL || '').split(','),
   'http://localhost:5173'
