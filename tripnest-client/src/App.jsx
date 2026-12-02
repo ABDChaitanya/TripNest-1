@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter,Route,Routes } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import Tours from './pages/Tours'
@@ -45,6 +46,7 @@ const [isLogin, setIslogin] = useState(() => Boolean(sessionStorage.getItem('tok
       <Route path="/bookings/booking-success/:id" element={<Bookingsuccess/>}/>
     </Routes>
     <Footer/>
+    <Analytics />
     </BrowserRouter>
   )
 }
